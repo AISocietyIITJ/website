@@ -37,6 +37,7 @@ const CoreMemberData = [
   {
     id: 1,
     name: "Om Gupta",
+    image: "/assets/OmGupta.jpg",
     message: "Always one question away from realizing we skipped step one.",
     linkedin: "https://www.linkedin.com/in/om-gupta-82767131b",
     instagram: "https://www.instagram.com/om_gupta_321/",
@@ -45,6 +46,7 @@ const CoreMemberData = [
   {
     id: 2,
     name: "Heril Mistry",
+    image: "/assets/HerilMistry.jpg",
     message: "Kyu nhii ho rhii padhai?",
     linkedin: "https://www.linkedin.com/in/heril-mistry-78a789389/",
     instagram: "https://www.instagram.com/hmistry11",
@@ -53,6 +55,7 @@ const CoreMemberData = [
   {
     id: 3,
     name: "Vichitr Arora",
+    image: "/assets/VichitraArora.jpg",
     message: "just peacefully wasting time",
     linkedin: "https://www.linkedin.com/in/vichitr-arora-282018312/",
     instagram: "https://www.instagram.com/vichitrarora/",
@@ -61,6 +64,7 @@ const CoreMemberData = [
   {
     id: 4,
     name: "Ishat Varshney",
+    image: "/assets/IshatVarshney.jpg",
     message: "To be is to do ~ Socrates, To do is to be ~ Sartre, Do be Do be do ~ Frank Sinatra",
     linkedin: "https://www.linkedin.com/in/ishatv/",
     github: "https://github.com/IshatV412",
@@ -68,6 +72,7 @@ const CoreMemberData = [
   {
     id: 5,
     name: "Shruti Shrikant Verma",
+    image: "/assets/ShrutiShrikantVerma.jpg",
     message: "Learning without bias",
     linkedin: "https://www.linkedin.com/in/shruti31",
     github: "https://github.com/luaGeeko",
@@ -75,6 +80,7 @@ const CoreMemberData = [
   {
     id: 6,
     name: "Yug Dalwadi",
+    image: "/assets/YugDalwadi.jpg",
     message: "Batch Size 8: OOM",
     linkedin: "https://www.linkedin.com/in/yug-dalwadi/",
     instagram: "https://www.instagram.com/yugd.727/",
@@ -83,6 +89,7 @@ const CoreMemberData = [
   {
     id: 7,
     name: "Cherry Aggarwal",
+    image: "/assets/CherryAggarwal.jpg",
     message: "Move at your pace, but never stop pushing.",
     linkedin: "https://www.linkedin.com/in/cherry-aggarwal",
     instagram: "https://www.instagram.com/cherry_aggarwal_",
@@ -91,6 +98,7 @@ const CoreMemberData = [
   {
     id: 8,
     name: "Jaineel Vora",
+    image: "/assets/JaineelChetanVora.jpg",
     linkedin: "https://www.linkedin.com/in/jaineel-vora",
     instagram: "https://www.instagram.com/jaineelvora",
     github: "https://github.com/JaineelVora08",
@@ -98,6 +106,7 @@ const CoreMemberData = [
   {
     id: 9,
     name: "Siddhant Gahankari",
+    image: "/assets/SiddhantGahankari.jpg",
     message: "Batchsize : Please.",
     linkedin: "https://www.linkedin.com/in/siddhantgahankari",
     github: "https://github.com/SiddhantGahankari",
@@ -105,6 +114,7 @@ const CoreMemberData = [
   {
     id: 10,
     name: "Akhil Dhyani",
+    image: "/assets/AkhilDhyani.jpg",
     message: "Harness our lives",
     linkedin: "https://www.linkedin.com/in/akhil-dhyani-b39a37312",
     instagram: "https://www.instagram.com/akhil_cipher",
@@ -113,6 +123,7 @@ const CoreMemberData = [
   {
     id: 11,
     name: "Himkesh Tak",
+    image: "/assets/HimkeshTak.jpg",
     message: "Start with nothing. Build an Empire. Leave a Legacy",
     linkedin: "https://www.linkedin.com/in/himkesh-tak/",
     github: "https://github.com/HimkeshTak",
@@ -120,6 +131,7 @@ const CoreMemberData = [
   {
     id: 12,
     name: "Ameya Hardikar",
+    image: "/assets/AmeyaHardikar.jpg",
     message: "Thou shalt make machines in the likeness of the human mind",
     linkedin: "https://www.linkedin.com/in/ameya-hardikar-78773b245",
     instagram: "https://www.instagram.com/ameyahardy",
@@ -128,10 +140,16 @@ const CoreMemberData = [
   {
     id: 13,
     name: "Tanisha Ray",
+    image: "/assets/TanishaRay.jpg",
     message: "Batch size 256: OOM",
     linkedin: "https://www.linkedin.com/in/tanisharay2209/",
     instagram: "https://www.instagram.com/tanisha._22/",
     github: "https://github.com/coderTanisha22",
+  },
+  {
+    id: 14,
+    name: "Piyush Singh Bhati",
+    github: "https://github.com/Piyush2005-code",
   },
 ];
 

@@ -34,12 +34,14 @@ const CoordinatorData = [
   {
     id: 1,
     name: "Soham Wad",
+    image: "/assets/SohamWad.jpg",
     linkedin: "https://www.linkedin.com/in/soham-wad-a7044a318",
     github: "https://github.com/SohamW101",
   },
   {
     id: 2,
     name: "Suhani Shah",
+    image: "/assets/SuhaniShah.jpg",
     message: "live forward, learn backward.✌️",
     linkedin: "https://www.linkedin.com/in/suhani-shah08",
     instagram: "https://www.instagram.com/suhanishah896",
@@ -48,6 +50,7 @@ const CoordinatorData = [
   {
     id: 3,
     name: "Abhinav Kumar",
+    image: "/assets/AbhinavKumar.jpg",
     message: "If you torture the data long enough, it will confess to anything.",
     linkedin: "https://www.linkedin.com/in/abhinav-kumar-6b50b3322",
   },
