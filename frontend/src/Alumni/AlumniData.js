@@ -198,6 +198,34 @@ const AlumniData = [
     instagram: "https://www.instagram.com/susurro_primordial/",
   },
 
+  {
+    id: 1,
+    name: "Akshat Jain",
+    image: "/assets/Akshat Jain (B22CS096).jpg",
+    message: "Statistics are like bikinis. What they reveal is suggestive, but what they conceal is vital.",
+    linkedin: "https://www.linkedin.com/in/akshat-jain-2bba94280/",
+    instagram: "https://www.instagram.com/akshat_jain_kothari01/?next=%2F",
+    github: "https://github.com/akshatb22me007/",
+  },
+  {
+    id: 2,
+    name: "Jyotin Goel",
+    image: "/assets/jyotinGoel.jpeg",
+    message: "GPU Daddy @RAID",
+    linkedin: "https://www.linkedin.com/",
+    instagram: "https://twitter.com/",
+    github: "https://github.com/gjyotin305",
+  },
+  {
+    id: 3,
+    name: "Yogesh Sharma",
+    image: "/assets/YogeshCompressed.jpg",
+    message: "God is the greatest AGI Scientist!",
+    linkedin: "https://www.linkedin.com/in/yogesh-sharma-a4bb59258",
+    instagram: "https://www.instagram.com/real.yogesh_",
+    github: "https://github.com/themaverick",
+  },
+
   // ── Former core members (batch and job not added yet) ────────────────────
   {
     id: 19,

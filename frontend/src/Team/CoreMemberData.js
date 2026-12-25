@@ -54,12 +54,11 @@ const CoreMemberData = [
   },
   {
     id: 3,
-    name: "Vichitr Arora",
-    image: "/assets/VichitraArora.jpg",
-    message: "just peacefully wasting time",
-    linkedin: "https://www.linkedin.com/in/vichitr-arora-282018312/",
-    instagram: "https://www.instagram.com/vichitrarora/",
-    github: "https://github.com/vichitrarora",
+    name: "Piyush Singh Bhati",
+    image: "/assets/PiyushBhati.png",
+    message: "Padhna chahtey hi nahi hai!",
+    linkedin: "https://www.linkedin.com/in/piyush-singh-bhati-5a074929a/",
+    github: "https://github.com/Piyush2005-code",
   },
   {
     id: 4,
@@ -149,11 +148,12 @@ const CoreMemberData = [
   },
   {
     id: 14,
-    name: "Piyush Singh Bhati",
-    image: "/assets/PiyushBhati.png",
-    message: "Hail the Sacred Penguin",
-    linkedin: "https://www.linkedin.com/in/piyush-singh-bhati-5a074929a/",
-    github: "https://github.com/Piyush2005-code",
+    name: "Vichitr Arora",
+    image: "/assets/VichitraArora.jpg",
+    message: "just peacefully wasting time",
+    linkedin: "https://www.linkedin.com/in/vichitr-arora-282018312/",
+    instagram: "https://www.instagram.com/vichitrarora/",
+    github: "https://github.com/vichitrarora",
   },
 ];
 
