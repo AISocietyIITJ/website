@@ -1,62 +1,82 @@
-import React from 'react'
-import { GiTeacher } from "react-icons/gi";
-import { FaCode } from "react-icons/fa6";
-import { IoIosPeople } from "react-icons/io";
-import { FaLaptopCode } from "react-icons/fa";
+import React from "react";
+
+const seasons = [
+  {
+    title: "WARP",
+    when: "Every winter",
+    subtitle: "Winter Adventures with RAID Projects",
+    description:
+      "A structured programme where students go deep on real AI problems through guided, hands-on projects.",
+    color: "var(--core)",
+    glow: "radial-gradient(120% 90% at 100% 0%, rgba(47,224,245,0.24), transparent 62%), #071019",
+  },
+  {
+    title: "Summer RAID",
+    when: "Every summer",
+    subtitle: "Seniors mentor juniors",
+    description:
+      "Summer-long AI projects built on peer learning. Skills grow fast, and the mentorship bonds last.",
+    color: "var(--ember)",
+    glow: "radial-gradient(120% 90% at 0% 100%, rgba(255,107,61,0.28), transparent 62%), #0f0b0c",
+  },
+];
+
+const always = [
+  {
+    title: "Paper reading",
+    when: "Every week",
+    description:
+      "Members take apart landmark AI papers together, turning dense PDFs into shared understanding and open discussion.",
+  },
+  {
+    title: "Alumni network",
+    when: "All year",
+    description:
+      "RAID alumni at companies and PhD programmes around the world share insights, referrals and career guidance.",
+  },
+];
 
 export function About() {
   return (
-    <div id="about" className="mx-auto max-w-full h-full px-4 sm:px-6 lg:px-8 bg-black mb-24 ">
-      <div className="mx-auto max-w-xl text-center">
-        <div className="mx-auto inline-flex rounded-full bg-black px-4 py-8">
-          {/* <p className="text-xs font-semibold uppercase tracking-widest text-black">
-            100+ Tailwind Components
-          </p> */}
-         </div>
-        <h2 className="mt-6 text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
-          What we do at RAID ?
-        </h2>
-        <p className="mt-4 text-base leading-relaxed text-gray-300">
-        At RAID, we innovate in AI through hands-on projects, mentorship, and collaborative learning, building a strong community of AI enthusiasts at IIT Jodhpur.
-        </p>
-      </div>
-      <div className="mt-12 grid grid-cols-1 gap-y-8 text-center sm:grid-cols-2 sm:gap-12 lg:grid-cols-4">
-        <div>
-          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-gray-100">
-            <FaLaptopCode className="h-9 w-9 text-gray-700" />
-          </div>
-          <h3 className="mt-8 text-lg font-semibold text-white">WARP Projects</h3>
-          <p className="mt-4 text-sm text-gray-300">
-          Every winter, RAID, conducts WARP (Winter Adventures with RAID Projects). These sessions offer students a chance to explore and innovate in AI through hands-on projects.</p>
-        </div>
-        <div>
-          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-gray-100">
-            <FaCode className="h-9 w-9 text-gray-700" />
-          </div>
-          <h3 className="mt-8 text-lg font-semibold text-gray-200">Summer RAID Projects</h3>
-          <p className="mt-4 text-sm text-gray-300">
-          During the summer, RAID organizes Summer RAID Projects, where seniors mentor juniors, helping students grow their skills in AI through collaborative and innovative projects.
-          </p>
-        </div>
-        <div>
-          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-gray-100">
-            <GiTeacher className="h-11 w-11 text-gray-700" />
-          </div>
-          <h3 className="mt-8 text-lg font-semibold text-white">Paper Reading Sessions</h3>
-          <p className="mt-4 text-sm text-gray-300">
-          RAID conducts paper reading sessions where students discuss and analyze research papers in AI, gaining insights into the latest trends and technologies in the field.
-          </p>
-        </div>
-        <div>
-          <div className="mx-auto flex h-20 w-20 items-center justify-evenly rounded-full bg-gray-100">
-            <IoIosPeople className="h-12 w-12 text-gray-700" />
-          </div>
-          <h3 className="mt-8 text-lg font-semibold text-white">Alumni interactions</h3>
-          <p className="mt-4 text-sm text-gray-300">
-          RAID organizes alumni interactions where alumni offer current students valuable guidance, networking opportunities, and inspiration from their successful ventures in the AI and tech industry.
+    <section id="about" className="wrap py-28 sm:py-36">
+      <div className="mb-14 flex items-start gap-6 sm:mb-20 sm:gap-14">
+        <span data-spark className="dock mt-1 sm:ml-[3vw]" />
+        <div data-quiet>
+          <h2 className="title-lg">Building AI engineers from scratch</h2>
+          <p className="lede mt-6">
+            Hands-on projects, rigorous research and a community that learns by building, all year round.
           </p>
         </div>
       </div>
-    </div>
-  )
+
+      <div className="grid gap-5 lg:grid-cols-[7fr_6fr]">
+        {seasons.map((season) => (
+          <article
+            key={season.title}
+            className="panel flex min-h-[23rem] flex-col justify-between p-7 sm:p-10"
+            style={{ "--cut": "44px", "--fill": season.glow, "--edge": `color-mix(in srgb, ${season.color} 55%, transparent)` }}
+          >
+            <p className="font-head text-lg font-semibold" style={{ color: season.color }}>{season.when}</p>
+            <div>
+              <h3 className="text-[clamp(2.6rem,5vw,4.5rem)] leading-none">{season.title}</h3>
+              <p className="mt-3 font-head text-lg font-medium text-sand">{season.subtitle}</p>
+              <p className="mt-3 max-w-md text-mist">{season.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <dl className="panel mt-5 grid md:grid-cols-2">
+        {always.map((item, i) => (
+          <div key={item.title} className={`p-7 sm:p-10 ${i ? "border-t border-steel/25 md:border-l md:border-t-0" : ""}`}>
+            <dt className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <span className="font-head text-3xl font-bold tracking-tight">{item.title}</span>
+              <span className="font-head font-semibold text-steel">{item.when}</span>
+            </dt>
+            <dd className="mt-3 max-w-lg text-mist">{item.description}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
 }

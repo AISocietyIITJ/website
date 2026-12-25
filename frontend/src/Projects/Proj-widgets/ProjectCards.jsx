@@ -1,69 +1,44 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { VscGithubInverted } from 'react-icons/vsc';
-import Aos from 'aos';
-import 'aos/dist/aos.css';
 
-
-
-
-function ProjectCard({ project, onClick }) {
-    useEffect(() => {
-        Aos.init({ duration: 1000 });
-        });
-
-  const description = project.description;
-  const wordLimit = 25;
-
-  const truncateText = (text, limit) => {
-    const words = text.split(' ');
-    if (words.length <= limit) {
-      return text;
-    }
-    const truncate = words.slice(0, limit).join(' ') + '...';
-    return (
-      <span>
-        <p>
-          {truncate}
-          <a
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-blue-500 cursor-pointer"
-            onClick={onClick}
-          >
-            Learn More{'>>'}
-          </a>
-        </p>
-      </span>
-    );
-  };
-
+function ProjectCard({ project, onOpen }) {
   return (
-    <div className="w-full max-w-sm md:max-w-md lg:max-w-lg rounded-md shadow-lg mt-20 sm:mt-6 lg:mt-8 mx-auto" data-aos="fade-up">
-      <img
-        src={project.Image}
-        alt="Project"
-        style={{height:300, width:500}}
-        className="sm:h-48 md:h-auto w-full rounded-lg border-gray-200 object-cover hover:scale-105 transition-transform duration-300 cursor-pointer"
-        onClick={onClick}
-      />
-      <div className="pt-4 ">
-        <div className="flex items-center justify-between">
-          <h1 className="text-lg font-bold cursor-pointer hover:scale-105 duration-300" onClick={onClick} >{project.name}</h1>
-          <a
-            href={project.Link} // Replace with your GitHub repository URL
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-gray-400"
-          >
-            <VscGithubInverted size={24}  />
-          </a>
-        </div>
-        <hr className="border-gray-300 mt-2 mb-4" />
-        <p className="text-sm font-semibold text-gray-200 max-h-20 overflow-hidden">
-          {truncateText(description, wordLimit)}
-        </p>
+    <li className="panel panel-live group flex flex-col" style={{ '--cut': '28px' }}>
+      <div className="cut-img m-1.5 aspect-[16/10] overflow-hidden bg-[#0d1822]" style={{ '--cut': '26px' }}>
+        <img
+          src={project.Image}
+          alt=""
+          loading="lazy"
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+        />
       </div>
-    </div>
+      <div className="flex flex-1 flex-col p-6 pt-4">
+        <h2 className="text-2xl [overflow-wrap:anywhere]">{project.name}</h2>
+        <p className="mt-3 line-clamp-3 text-mist">{project.description}</p>
+        <div className="mt-auto flex items-center justify-between pt-5">
+          {/* The button covers the card, so a click anywhere opens the details. */}
+          <button
+            type="button"
+            onClick={onOpen}
+            aria-label={`Details: ${project.name}`}
+            className="font-head font-semibold text-core after:absolute after:inset-0 after:content-['']"
+          >
+            Details
+          </button>
+          {project.Link && (
+            <a
+              href={project.Link}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Source code: ${project.name}`}
+              className="relative z-10 grid h-11 w-11 place-items-center text-steel transition-colors hover:text-core"
+            >
+              <VscGithubInverted size={20} />
+            </a>
+          )}
+        </div>
+      </div>
+    </li>
   );
 }
 

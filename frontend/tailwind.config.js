@@ -5,8 +5,27 @@ export default {
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      // Taken from the RAID logo. Same values as the CSS variables in index.css.
+      colors: {
+        ink:   '#04060a',
+        core:  '#2fe0f5',
+        ember: '#ff6b3d',
+        sand:  '#ffd3a1',
+        steel: '#6fa3bd',
+        mist:  '#a9b8c4',
+      },
+      fontFamily: {
+        // Maps to the CSS variables defined in index.css
+        // Usage: className="font-head" / "font-body" / "font-mono"
+        head:  ['Chakra Petch', 'system-ui', 'sans-serif'],
+        body:  ['Hanken Grotesk', 'system-ui', 'sans-serif'],
+        mono:  ['JetBrains Mono', 'Fira Code', 'monospace'],
+        sans:  ['Hanken Grotesk', 'system-ui', 'sans-serif'],  // overrides Tailwind default sans
+      },
+    },
   },
+
   plugins: [
     require('daisyui'),
   ],

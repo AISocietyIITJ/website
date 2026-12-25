@@ -1,89 +1,27 @@
-
-import { Canvas } from "@react-three/fiber";
-import React, { useEffect } from "react";
+import React from "react";
 import { FiArrowRight } from "react-icons/fi";
-import {
-  useMotionTemplate,
-  useMotionValue,
-  motion,
-  animate,
-} from "framer-motion";
 import { Link } from "react-router-dom";
+import Wordmark from "../../spark/Wordmark";
 
-import Aos from 'aos';
-import 'aos/dist/aos.css';
-
-const COLORS_TOP = ["#13FFAA", "#1E67C6", "#CE84CF", "#DD335C"];
-
-const Hero = () => {
-  useEffect(() => {
-    Aos.init({ duration: 1000 });
-  })
-
-  const color = useMotionValue(COLORS_TOP[0]);
-
-  useEffect(() => {
-    animate(color, COLORS_TOP, {
-      ease: "easeInOut",
-      duration: 10,
-      repeat: Infinity,
-      repeatType: "mirror",
-    });
-  }, []);
-
-  const backgroundImage = useMotionTemplate`radial-gradient(125% 125% at 50% 0%, #020617 50%, ${color})`;
-  const border = useMotionTemplate`1px solid ${color}`;
-  const boxShadow = useMotionTemplate`0px 4px 24px ${color}`;
-
-  return (
-    <>
-    
-    <motion.section
-      style={{
-        backgroundImage,
-      }}
-      className="relative grid min-h-screen place-content-center overflow-hidden bg-black px-4 py text-gray-200 md:py-8"
-    >
-    {/* <div className="mb-36">
-        <Navbar />
-    </div> */}
-
-      <div className="relative z-10 flex flex-col items-center" data-aos="fade-up">
-        {/* <span className="mb-1.5 inline-block rounded-full bg-gray-600/50 px-3 py-1.5 text-sm">
-          Summer RAID Live now!
-        </span> */}
-        <h1 className="max-w-3xl bg-gradient-to-br from-white to-gray-400 bg-clip-text text-center text-3xl font-medium leading-tight text-transparent sm:text-5xl sm:leading-tight md:text-7xl md:leading-tight">
-        Realm of Artificial Intelligence and Data
-        </h1>
-        <p className="my-6 max-w-xl text-center text-base leading-relaxed md:text-lg md:leading-relaxed">
-          We at RAID, the AI Society of IIT Jodhpur, are dedicated to innovation in artificial intelligence. 
-        </p>
-        <motion.button
-          style={{
-            border,
-            boxShadow,
-          }}
-          whileHover={{
-            scale: 1.015,
-          }}
-          whileTap={{
-            scale: 0.985,
-          }}
-          className="group relative flex w-fit items-center gap-1.5 rounded-full bg-gray-950/10 px-4 py-2 text-gray-50 transition-colors hover:bg-gray-950/50"
-        >
-          <Link to='/projects'>Projects</Link>
-          <FiArrowRight className="transition-transform group-hover:-rotate-45 group-active:-rotate-12" />
-        </motion.button>
+const Hero = () => (
+  <section className="wrap grid min-h-[100svh] items-end gap-x-10 gap-y-10 pb-14 pt-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:pb-20">
+    <div data-quiet className="relative z-10 order-2 lg:order-1">
+      <h1 className="text-[clamp(2.9rem,6vw,5.75rem)] leading-[0.92]">
+        Realm of AI <br className="hidden sm:block" />and Data
+      </h1>
+      <p className="lede mt-7">
+        The AI society of IIT Jodhpur. We build intelligent systems, publish research and
+        grow the next generation of AI engineers.
+      </p>
+      <div className="mt-9 flex flex-wrap gap-4">
+        <Link to="/projects" className="btn">
+          Explore projects <FiArrowRight aria-hidden="true" />
+        </Link>
+        <Link to="/teams" className="btn btn-quiet">Meet the team</Link>
       </div>
+    </div>
+    <Wordmark className="order-1 mx-auto max-w-[min(100%,78svh)] lg:order-2 lg:mr-0 lg:max-w-[min(100%,98svh)]" />
+  </section>
+);
 
-      <div className="absolute inset-0 z-0">
-        <Canvas>
-          {/* <Stars radius={50} count={2500} factor={4} fade speed={2} /> */}
-        </Canvas>
-      </div>
-    </motion.section>
-    </>
-  );
-};
-
-export default Hero
+export default Hero;

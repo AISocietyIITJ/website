@@ -1,68 +1,75 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import './Navbar.css';
+
+const links = [
+  { to: '/', label: 'Home' },
+  { to: '/projects', label: 'Projects' },
+  { to: '/teams', label: 'Team' },
+  { to: '/Alumni', label: 'Alumni' },
+  { to: '/achievements', label: 'Achievements' },
+  { to: '/blogs', label: 'Blogs' },
+];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const { pathname } = useLocation();
 
-//   useEffect(() => {
-//     if (isOpen) {
-//       document.body.classList.add('no-scroll');
-//     } else {
-//       document.body.classList.remove('no-scroll');
-//     }
-//     // Cleanup on component unmount
-//     return () => document.body.classList.remove('no-scroll');
-//     }, [isOpen]);
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 20);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => setIsOpen(false), [pathname]);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKey = (event) => event.key === 'Escape' && setIsOpen(false);
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [isOpen]);
+
+  const items = (
+    <>
+      {links.map(({ to, label }) => (
+        <NavLink key={to} to={to} end={to === '/'} className="nav-link" onClick={() => setIsOpen(false)}>
+          {label}
+        </NavLink>
+      ))}
+      <Link to="/contactus" className="btn btn-quiet nav-cta" onClick={() => setIsOpen(false)}>Contact</Link>
+    </>
+  );
 
   return (
-    <nav className="fixed w-full z-20 bg-black shadow-md">
-      <div className="flex items-center justify-between p-4 max-w-6xl mx-auto">
-        {/* Logo Section */}
-                {/* Logo Section with Image */}
-                <div className="flex-shrink-0">
-          <a href="/">
-            <img src="/RAID_logo.jpeg" alt="MySite Logo" className="h-14 w-auto" />
-          </a>
-          </div>
-
-        {/* Desktop Links */}
-        <div className="hidden md:flex space-x-8 text-xl">
-          <a href="/" className="text-white font-bold hover:text-orange-700">Home</a>
-          <a href="projects" className="text-white font-bold hover:text-orange-700">Projects</a>
-          <a href="/teams" className="text-white font-bold hover:text-orange-700">Team</a>
-          <a href="/Alumni" className="text-white font-bold hover:text-orange-700">Alumni</a>
-          <a href="/contactus" className="text-white font-bold hover:text-orange-700">Contact</a>
-        </div>
-
-        {/* Mobile Menu Button */}
-        <button 
-          onClick={() => setIsOpen(true)} 
-          className="md:hidden focus:outline-none text-3xl"
+    <nav className={`raid-nav${scrolled ? ' scrolled' : ''}${isOpen ? ' open' : ''}`} aria-label="Main">
+      <div className="nav-inner">
+        <Link to="/" className="nav-logo" onClick={() => setIsOpen(false)}>
+          <svg viewBox="-12 -12 24 24" width="26" height="26" aria-hidden="true">
+            <path d="M0-11L11 0L0 11L-11 0Z" fill="#071019" stroke="#ffd3a1" strokeWidth="1.4" />
+            <path d="M0-6L6 0L0 6L-6 0Z" fill="#2fe0f5" />
+          </svg>
+          RAID
+        </Link>
+        <div className="nav-links" data-quiet>{items}</div>
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-label={isOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isOpen}
+          aria-controls="nav-mobile"
+          onClick={() => setIsOpen((open) => !open)}
         >
-          &#9776;
+          <span /><span />
         </button>
       </div>
-
-      {/* Mobile Menu Overlay */}
-      <div 
-        className={`fixed inset-0 bg-black bg-opacity-100 transform ${isOpen ? 'translate-x-0' : 'translate-x-full'} transition-transform duration-300 ease-in-out md:hidden`}
-      >
-        {/* Close Button */}
-        <button 
-          onClick={() => setIsOpen(false)} 
-          className="absolute top-4 right-4 text-3xl text-white"
-        >
-          &times;
-        </button>
-
-        {/* Mobile Menu Links */}
-        <div className="flex flex-col items-center justify-center h-full space-y-6 text-white text-2xl font-bold">
-          <a href="/" onClick={() => setIsOpen(false)}>Home</a>
-          <a href="projects" onClick={() => setIsOpen(false)}>Projects</a>
-          <a href="/teams" onClick={() => setIsOpen(false)}>Team</a>
-          <a href="/Alumni" onClick={() => setIsOpen(false)}>Alumni</a>
-          <a href="/contactus" onClick={() => setIsOpen(false)}>Contact</a>
-        </div>
-      </div>
+      {isOpen && <div id="nav-mobile" className="nav-mobile">{items}</div>}
     </nav>
   );
 };

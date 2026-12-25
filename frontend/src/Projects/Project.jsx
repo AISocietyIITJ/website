@@ -1,66 +1,39 @@
-import React, { useEffect, useState } from 'react';
-import './Project.css';
+import React, { useState } from 'react';
 import Modal from './Proj-widgets/Modal';
-import ProjectData from './ProjectData.json';
+import ProjectData from './ProjectData.js';
 import ProjectCard from './Proj-widgets/ProjectCards';
-import Aos from 'aos';
-import 'aos/dist/aos.css';
+import PageHeader from '../components/PageHeader';
+
+const seasons = [...new Set(ProjectData.map((project) => project.status))];
 
 const Project = () => {
-  useEffect(() => {
-    Aos.init({ duration: 700 });
-  });
-
-
-  const [modalOpen, setModalOpen] = useState(false);
-  const [activeProjectType, setActiveProjectType] = useState('Summer RAID');
-  const [selectedProject, setSelectedProject] = useState(null);
-
-  const openModal = (project) => {
-    setSelectedProject(project);
-    setModalOpen(true);
-  };
-
-  const closeModal = () => {
-    setSelectedProject(null);
-    setModalOpen(false);
-  };
-
-  const handleClick = (projectStatus) => {
-    setActiveProjectType(projectStatus);
-  };
-
-  const filteredProjects = ProjectData.filter(
-    (project) => project.status === activeProjectType
-  );
-
+  const [season, setSeason] = useState(seasons[0]);
+  const [selected, setSelected] = useState(null);
 
   return (
+    <div className="pb-32">
+      <PageHeader title="Projects">
+        What our members build across a season: research code, competition entries and tools for campus.
+      </PageHeader>
 
-    <div className="projects-page mb-40">
-      <div className="flex items-center justify-center pt-36" data-aos="fade-up">
-        <h1 className="text-white text-center text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold">
-          Projects
-          <p class="mx-[-10px] mt-8 text-lg font-normal text-gray-500 lg:text-xl sm:px-16 xl:px-48 dark:text-gray-400">"Discover the Future of AI with RAID – Where Cutting-Edge Projects and Innovative Trends Come to Life"</p>
-        </h1>
-        
-
+      <div className="wrap">
+        {seasons.length > 1 && (
+          <div className="mb-10 flex flex-wrap gap-3" role="group" aria-label="Season">
+            {seasons.map((name) => (
+              <button key={name} type="button" className="btn btn-quiet" aria-pressed={season === name} onClick={() => setSeason(name)}>
+                {name}
+              </button>
+            ))}
+          </div>
+        )}
+        <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {ProjectData.filter((project) => project.status === season).map((project) => (
+            <ProjectCard key={project.id} project={project} onOpen={() => setSelected(project)} />
+          ))}
+        </ul>
       </div>
-      <div className="card-section  grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-2 py-12 gap-2 sm:gap-6 md:gap-10 px-4 sm:px-6 md:px-12 lg:px-24" data-aos="fade-up">
-  {filteredProjects.map((project) => (
-    <ProjectCard
-      key={project.id}
-      status={project.status}
-      project={project}
-      onClick={() => openModal(project)}
-    />
-  ))}
-</div>
 
-      {modalOpen && selectedProject && (
-        <Modal isOpen={modalOpen} setIsOpen={setModalOpen} project={selectedProject} />
-      )}
-
+      <Modal item={selected} onClose={() => setSelected(null)} linkLabel="View source code" />
     </div>
   );
 };

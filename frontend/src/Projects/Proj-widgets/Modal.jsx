@@ -1,144 +1,57 @@
-import React, { useEffect } from "react";
-import useMeasure from "react-use-measure";
-import {
-  useDragControls,
-  useMotionValue,
-  useAnimate,
-  motion,
-} from "framer-motion";
-import { VscGithubInverted } from "react-icons/vsc";
-import { FaRegWindowClose } from "react-icons/fa";
+import React, { useEffect, useRef } from 'react';
+import { FiArrowUpRight, FiX } from 'react-icons/fi';
 
-const Modal = ({ isOpen, setIsOpen, project }) => {
+/** Details of a project or an achievement. Open while `item` is set. */
+const Modal = ({ item, onClose, linkLabel }) => {
+  const dialogRef = useRef(null);
+
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-
+    if (!item) return undefined;
+    const dialog = dialogRef.current;
+    if (!dialog.open) dialog.showModal();
+    document.body.style.overflow = 'hidden';
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = '';
+      if (dialog.open) dialog.close();
     };
-  }, [isOpen]);
+  }, [item]);
+
+  const hasLink = item?.Link && item.Link !== '#';
 
   return (
-    <div className={`fixed inset-0 z-50 grid place-content-center bg-neutral-950/70 ${isOpen ? 'block' : 'hidden'}`}>
-
-      <DragCloseDrawer isOpen={isOpen} setIsOpen={setIsOpen}>
-
-
-
-        <div className="relative mx-auto md:mx-auto max-w-full md:max-w-2xl space-y-4 text-neutral-400">
-        <button
-            className="absolute top-0 right-0 text-gray-200 hover:text-neutral-400"
-            onClick={() => setIsOpen(false)}
-          >
-            <FaRegWindowClose size={24} />
-          </button>
-          <div className="flex justify-center items-center">
-            <img
-              src={project.Image}
-              alt="Project"
-              className="w-full h-auto max-h-60 md:max-h-80 object-cover rounded"
-            />
+    <dialog
+      ref={dialogRef}
+      className="detail"
+      aria-labelledby="detail-title"
+      onClose={onClose}
+      onClick={(event) => { if (event.target === dialogRef.current) onClose(); }}
+    >
+      {item && (
+        <div className="panel max-h-[88dvh] overflow-y-auto" style={{ '--cut': '34px', '--fill': '#080e15', '--edge': '#3c5f72' }}>
+          <div className="relative">
+            <img src={item.Image} alt="" className="h-56 w-full object-cover sm:h-80" />
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close"
+              className="absolute left-4 top-4 grid h-11 w-11 place-items-center bg-ink/90 text-white transition-colors hover:text-core"
+            >
+              <FiX size={20} />
+            </button>
           </div>
-          <h2 className="text-2xl md:text-4xl font-bold text-neutral-200">
-            {project.name}
-          </h2>
-          <p className="text-sm md:text-base">{project.description}</p>
-          <h3 className="text-xl md:text-2xl font-bold text-neutral-200">
-            Project Links
-          </h3>
-          <a
-            href={project.Link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center text-white hover:text-gray-400 cursor-pointer"
-          >
-            <VscGithubInverted size={24} />
-            <p className="pl-2 md:pl-4">View Source Code</p>
-          </a>
+          <div className="p-6 pb-10 sm:p-10">
+            <h2 id="detail-title" className="text-3xl sm:text-4xl">{item.name}</h2>
+            {item.status && <p className="mt-2 font-head font-semibold text-sand">{item.status}</p>}
+            <p className="mt-5 whitespace-pre-line text-mist">{item.description}</p>
+            {hasLink && (
+              <a href={item.Link} target="_blank" rel="noopener noreferrer" className="btn mt-8">
+                {linkLabel} <FiArrowUpRight aria-hidden="true" />
+              </a>
+            )}
+          </div>
         </div>
-      </DragCloseDrawer>
-    </div>
-  );
-};
-
-const DragCloseDrawer = ({ isOpen, setIsOpen, children }) => {
-  const [scope, animate] = useAnimate();
-  const [drawerRef, { height }] = useMeasure();
-
-  const y = useMotionValue(0);
-  const controls = useDragControls();
-
-  const handleClose = async () => {
-    animate(scope.current, {
-      opacity: [1, 0],
-    });
-
-    const yStart = typeof y.get() === "number" ? y.get() : 0;
-
-    await animate("#drawer", {
-      y: [yStart, height],
-    });
-
-    setIsOpen(false);
-  };
-
-  return (
-    <>
-      {isOpen && (
-        <motion.div
-          ref={scope}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          onClick={handleClose}
-          className="flex justify-center fixed inset-0 z-50 bg-neutral-950/70"
-        >
-          <motion.div
-            id="drawer"
-            ref={drawerRef}
-            onClick={(e) => e.stopPropagation()}
-            initial={{ y: "100%" }}
-            animate={{ y: "0%" }}
-            transition={{
-              ease: "easeInOut",
-            }}
-            className="flex justify-center absolute bottom-0 h-full w-full md:w-auto md:max-w-2xl overflow-hidden rounded-t-3xl bg-neutral-900"
-            style={{ y }}
-            drag="y"
-            dragControls={controls}
-            onDragEnd={() => {
-              if (y.get() >= 100) {
-                handleClose();
-              }
-            }}
-            dragListener={false}
-            dragConstraints={{
-              top: 0,
-              bottom: 0,
-            }}
-            dragElastic={{
-              top: 0,
-              bottom: 0.5,
-            }}
-          >
-            <div className="absolute left-0 right-0 top-0 z-10 flex justify-center bg-neutral-900 p-4">
-              <button
-                onPointerDown={(e) => {
-                  controls.start(e);
-                }}
-                className="h-2 w-14 cursor-grab touch-none rounded-full bg-neutral-700 active:cursor-grabbing"
-              ></button>
-            </div>
-            <div className="relative z-0 h-full overflow-y-scroll p-4 pt-12">
-              {children}
-            </div>
-          </motion.div>
-        </motion.div>
       )}
-    </>
+    </dialog>
   );
 };
 
