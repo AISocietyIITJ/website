@@ -61,6 +61,29 @@ const MentorsData = [
     instagram: "https://www.instagram.com/real.yogesh_",
     github: "https://github.com/themaverick",
   },
+  {
+    id: 4,
+    name: "Pragay",
+    image: "/assets/pragay.jpeg",
+    linkedin: "https://www.linkedin.com/in/pragay-kumar/",
+    instagram: "https://www.instagram.com/pack_o_shades",
+    github: "https://github.com/akshatb22me007/",
+  },
+  {
+    id: 5,
+    name: "Sirin Changulani",
+    image: "/assets/sirin.jpeg",
+    linkedin: "https://www.linkedin.com/in/sirin-changulani-7b69a927b/",
+    github: "https://github.com/gjyotin305",
+  },
+  {
+    id: 6,
+    name: "Vishal Kishore",
+    image: "/assets/vishal.png",
+    linkedin: "https://www.linkedin.com/in/kishore-vishal",
+    instagram: "https://www.instagram.com/vishal_kishore01",
+    github: "https://github.com/vishalkishore",
+  },
 ];
 
 export default MentorsData;

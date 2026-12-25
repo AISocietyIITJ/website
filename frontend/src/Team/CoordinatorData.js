@@ -13,7 +13,7 @@
  * ───────────────
  * id          {number}  — Unique integer. Increment from the last entry.
  * name        {string}  — Full name as you want it displayed.
- * image       {string}  — Path to photo in /public/assets/, e.g. "/assets/photo.jpeg"
+ * image       {string}  — Path to photo in /public/assets/, e.g. "/assets/photo.jpeg" (optional, initials show without it)
  * linkedin    {string}  — Full LinkedIn profile URL (optional, remove if not available)
  * instagram   {string}  — Full Instagram profile URL (optional, remove if not available)
  * github      {string}  — Full GitHub profile URL (optional, remove if not available)
@@ -33,26 +33,23 @@
 const CoordinatorData = [
   {
     id: 1,
-    name: "Pragay",
-    image: "/assets/pragay.jpeg",
-    linkedin: "https://www.linkedin.com/in/pragay-kumar/",
-    instagram: "https://www.instagram.com/pack_o_shades",
-    github: "https://github.com/akshatb22me007/",
+    name: "Soham Wad",
+    linkedin: "https://www.linkedin.com/in/soham-wad-a7044a318",
+    github: "https://github.com/SohamW101",
   },
   {
     id: 2,
-    name: "Sirin Changulani",
-    image: "/assets/sirin.jpeg",
-    linkedin: "https://www.linkedin.com/in/sirin-changulani-7b69a927b/",
-    github: "https://github.com/gjyotin305",
+    name: "Suhani Shah",
+    message: "live forward, learn backward.✌️",
+    linkedin: "https://www.linkedin.com/in/suhani-shah08",
+    instagram: "https://www.instagram.com/suhanishah896",
+    github: "https://github.com/sha-suhani",
   },
   {
     id: 3,
-    name: "Vishal Kishore",
-    image: "/assets/vishal.png",
-    linkedin: "https://www.linkedin.com/in/kishore-vishal",
-    instagram: "https://www.instagram.com/vishal_kishore01",
-    github: "https://github.com/vishalkishore",
+    name: "Abhinav Kumar",
+    message: "If you torture the data long enough, it will confess to anything.",
+    linkedin: "https://www.linkedin.com/in/abhinav-kumar-6b50b3322",
   },
 ];
 

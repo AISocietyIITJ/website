@@ -9,6 +9,11 @@ const LINKS = [
   { key: 'website', label: 'Website', Icon: FiGlobe },
 ];
 
+const initials = (name) => {
+  const words = name.split(' ');
+  return words[0][0] + (words.length > 1 ? words[words.length - 1][0] : '');
+};
+
 /** One person: used for the team, mentors, faculty and alumni. */
 export default function PersonCard({ person, large = false }) {
   const details = [person.title, person.job, person.batch, person.message].filter(Boolean);
@@ -17,12 +22,18 @@ export default function PersonCard({ person, large = false }) {
   return (
     <li className="panel panel-live group flex flex-col">
       <div className={`cut-img m-1.5 overflow-hidden bg-[#0d1822] ${large ? 'aspect-[4/5]' : 'aspect-square'}`}>
-        <img
-          src={person.image}
-          alt=""
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-        />
+        {person.image ? (
+          <img
+            src={person.image}
+            alt=""
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          />
+        ) : (
+          <div aria-hidden="true" className="grid h-full w-full place-items-center text-6xl text-steel">
+            {initials(person.name)}
+          </div>
+        )}
       </div>
       <div className="flex flex-1 flex-col px-5 pb-5 pt-3">
         <h3 className={large ? 'text-2xl' : 'text-xl'}>{person.name}</h3>
